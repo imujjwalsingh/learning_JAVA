@@ -1,0 +1,16 @@
+package SelfPractice;
+
+public class sumOfDigits {
+
+	public static void main(String[] args) {
+
+		System.out.println(sum(125));
+
+	}
+	
+	static int sum(int n) {
+		if(n<=9)return n;
+		return (n%10)+sum(n/10);
+	}
+
+}

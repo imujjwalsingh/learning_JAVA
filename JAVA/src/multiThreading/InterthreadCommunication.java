@@ -1,0 +1,54 @@
+package multiThreading;
+
+class Bank{
+	int bal;
+	public Bank(int bal) {
+		this.bal = bal;
+	}
+	
+	public synchronized void withdraw(int amount) {
+		if(amount > bal) {
+			System.out.println("Insufficient funds...");
+			System.out.println("Thread is waiting...");
+			try {
+				wait();
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		}
+		
+		bal -= amount;
+		System.out.println(amount + " withdrawn");
+		System.out.println(bal + " available");
+	}
+	
+	public synchronized void deposit(int amount) {
+		System.out.println("depositing...");
+		bal += amount;
+		notify();
+		System.out.println("deposit complete...");
+	}
+}
+
+public class InterthreadCommunication {
+
+	public static void main(String[] args) {
+		
+		Bank b = new Bank(1000);
+		
+		new Thread() {
+			
+			public void run() {
+				b.withdraw(2000);
+			}
+		}.start();
+		
+		new Thread() {
+			
+			public void run() {
+				b.deposit(3000);
+			}
+		}.start();
+	}
+
+}
